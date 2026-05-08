@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Messi | Showcase</title>
+
+  <style>
+    /* =========================
+      1) Design Tokens (Netflix-like)
+    ========================== */
+    :root{
+      --bg: #000000;
+      --surface: rgba(255,255,255,.06);
+      --surface-2: rgba(255,255,255,.09);
+      --text: #FFFFFF;
+      --muted: #B3B3B3;
+      --accent: #E50914;
+      --ring: rgba(229,9,20,.55);
+      --shadow: 0 18px 50px rgba(0,0,0,.65);
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --pill: 999px;
+      --max: 1100px;
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans Arabic", "Noto Sans", sans-serif;
+      color: var(--text);
+      background: radial-gradient(1100px 600px at 85% -10%, rgba(229,9,20,.28), transparent 60%),
+                  radial-gradient(900px 500px at 10% 0%, rgba(255,255,255,.08), transparent 55%),
+                  var(--bg);
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width: 100%; display: block; }
+
+    .wrap{
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* =========================
+      2) Hero / Header (No Navbar)
+    ========================== */
+    .hero{
+      padding: 48px 0 26px;
+    }
+
+    .brand{
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .brand-mark{
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), rgba(229,9,20,.35));
+      box-shadow: 0 10px 26px rgba(229,9,20,.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-mark::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.45), transparent 55%);
+      transform: rotate(18deg);
+    }
+
+    .brand-name{
+      font-weight: 900;
+      letter-spacing: .3px;
+      font-size: 20px;
+    }
+    .brand-name span{
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 18px;
+      margin-top: 22px;
+      align-items: stretch;
+    }
+
+    .hero-card{
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      min-height: 240px;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(800px 260px at 75% 30%, rgba(229,9,20,.28), transparent 60%),
+        linear-gradient(to top, rgba(0,0,0,.88), rgba(0,0,0,.15));
+      pointer-events: none;
+    }
+
+    .hero-content{
+      position: relative;
+      padding: 26px 26px 22px;
+      display: grid;
+      gap: 14px;
+      height: 100%;
+      align-content: end;
+    }
+
+    .kicker{
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: .2px;
+    }
+
+    .title{
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+    }
+
+    .subtitle{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 52ch;
+    }
+
+    .hero-actions{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      direction: ltr; /* buttons look better left-to-right */
+    }
+
+    .btn{
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--pill);
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .2px;
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      cursor: pointer;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.22); }
+
+    .btn-primary{
+      background: var(--accent);
+      border-color: rgba(229,9,20,.85);
+    }
+    .btn-primary:hover{ background: #ff0f1b; }
+
+    .meta-card{
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      min-height: 240px;
+    }
+    .meta-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(300px 180px at 30% 20%, rgba(255,255,255,.12), transparent 60%),
+        radial-gradient(420px 260px at 70% 80%, rgba(229,9,20,.18), transparent 65%),
+        linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.25));
+      pointer-events: none;
+    }
+    .meta-content{
+      position: relative;
+      padding: 22px;
+      height: 100%;
+      display: grid;
+      align-content: end;
+      gap: 10px;
+    }
+    .meta-row{
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--pill);
+      background: rgba(229,9,20,.12);
+      border: 1px solid rgba(229,9,20,.35);
+      color: var(--text);
+      font-weight: 900;
+      font-size: 12px;
+      direction: ltr;
+      width: fit-content;
+    }
+
+    /* =========================
+      3) Cards Section (Grid Responsive)
+    ========================== */
+    .section{
+      padding: 20px 0 56px;
+    }
+
+    .section-head{
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 12px 0 14px;
+    }
+
+    .section-title{
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .section-note{
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      direction: ltr;
+      text-align: left;
+      opacity: .95;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .card{
+      grid-column: span 6;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      min-height: 360px;
+      box-shadow: var(--shadow);
+      background: #090909;
+      border: 1px solid rgba(255,255,255,.10);
+      transform: translateZ(0);
+    }
+
+    .card::before{
+      /* subtle image darkening */
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(to top, rgba(0,0,0,.92), rgba(0,0,0,.1));
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .card-media{
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-size: cover;
+      background-position: center;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+    }
+
+    .card-content{
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      padding: 18px;
+      display: grid;
+      align-content: end;
+      gap: 10px;
+    }
+
+    .card-topline{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chip{
+      border-radius: var(--pill);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .2px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(8px);
+      direction: ltr;
+    }
+    .chip-accent{
+      background: rgba(229,9,20,.14);
+      border-color: rgba(229,9,20,.45);
+    }
+
+    .card-title{
+      margin: 0;
+      font-size: 22px;
+      font-weight: 950;
+      letter-spacing: .2px;
+    }
+
+    .card-desc{
+      margin: 0;
+      color: rgba(255,255,255,.86);
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 60ch;
+    }
+
+    .thumbs{
+      margin-top: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .thumb{
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      position: relative;
+    }
+    .thumb img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+    }
+    .thumb::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(to top, rgba(0,0,0,.35), transparent);
+      pointer-events:none;
+    }
+
+    .card:hover{
+      border-color: rgba(229,9,20,.35);
+      box-shadow: 0 24px 70px rgba(0,0,0,.72);
+    }
+    .card:hover .card-media{
+      transform: scale(1.06);
+      transition: transform .5s ease;
+    }
+
+    /* =========================
+      4) Responsiveness
+    ========================== */
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .meta-card{ min-height: 190px; }
+      .card{ grid-column: span 12; }
+    }
+    @media (max-width: 520px){
+      .wrap{ width: min(var(--max), calc(100% - 28px)); }
+      .thumbs{ grid-template-columns: repeat(2, 1fr); }
+      .card{ min-height: 420px; }
+      .section-note{ display:none; }
+    }
+
+    /* =========================
+      5) Accessibility Focus Ring
+    ========================== */
+    .btn:focus-visible,
+    .card:focus-visible{
+      outline: 3px solid var(--ring);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <!-- قسم الهيرو / العنوان الرئيسي للموقع (بدون Navbar) -->
+    <header class="hero">
+      <div class="brand" aria-label="Messi Brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-name">Messi<span>.</span></div>
+      </div>
+
+      <div class="hero-grid">
+        <section class="hero-card" aria-label="Hero">
+          <div class="hero-content">
+            <p class="kicker">CINEMATIC • DARK UI • ONE PAGE</p>
+            <h1 class="title">MESSI SHOWCASE</h1>
+            <p class="subtitle">
+              صفحة واحدة بتصميم عصري شبيه بـ Netflix لعرض: المنتجات، مسيرة ميسي، البطولات،
+              وملخص الإنجازات كـ <span style="color:#E50914;font-weight:900;direction:ltr;display:inline-block;">GOAT</span>.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#cards">Explore</a>
+              <a class="btn" href="#cards">Add to List</a>
+            </div>
+          </div>
+        </section>
+
+        <aside class="meta-card" aria-label="Quick info">
+          <div class="meta-content">
+            <span class="badge">FEATURED • 4 CARDS</span>
+            <div class="meta-row">
+              <span>Theme</span>
+              <span style="direction:ltr">Black / Red</span>
+            </div>
+            <div class="meta-row">
+              <span>Layout</span>
+              <span style="direction:ltr">Responsive Grid</span>
+            </div>
+            <div class="meta-row">
+              <span>Style</span>
+              <span style="direction:ltr">Gradient Overlay</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- قسم البطاقات (Cards) -->
+    <section id="cards" class="section" aria-label="Cards Section">
+      <div class="section-head">
+        <h2 class="section-title">المعرض</h2>
+        <p class="section-note">Hover for depth • Netflix-like gradients</p>
+      </div>
+
+      <div class="grid">
+        <!-- بطاقة 1: المنتجات -->
+        <article class="card" tabindex="0" aria-label="Products Card">
+          <div class="card-media" style="background-image:
+            linear-gradient(120deg, rgba(229,9,20,.18), transparent 55%),
+            url('https://images.unsplash.com/photo-1520975958225-35b8e1d4b76a?auto=format&fit=crop&w=1400&q=70');">
+          </div>
+
+          <div class="card-content">
+            <div class="card-topline">
+              <span class="chip chip-accent">NEW</span>
+              <span class="chip">SHOP</span>
+            </div>
+
+            <h3 class="card-title">المنتجات</h3>
+            <p class="card-desc">تيشيرتات بتصميمات مستوحاة من مسيرة ميسي. (صور تجريبية داخل البطاقة)</p>
+
+            <div class="thumbs" aria-label="Product thumbnails">
+              <div class="thumb">
+                <img alt="T-shirt 1" src="ttps://i.pinimg.com/736x/74/f8/23/74f8236491a32f225fd55579df545f6a.jpg"></div>
+              </div>
+              <div class="thumb">
+                <img alt="T-shirt 2" src="ttps://i.pinimg.com/736x/28/02/c6/2802c6ca1976936f6210626e3b33f3bf.jpg"></div>
+              <div class="thumb">
+                <img alt="T-shirt 3" src="https://images.unsplash.com/photo-1520975682031-a8c3e6b6f2a2?auto=format&fit=crop&w=800&q=70"></div>
+              </div>
+              <div class="thumb">
+                <img alt="T-shirt 4" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=70"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- بطاقة 2: مسيرة ميسي -->
+        <article class="card" tabindex="0" aria-label="Messi Journey Card">
+          <div class="card-media" style="background-image:
+            linear-gradient(120deg, rgba(229,9,20,.14), transparent 55%),
+            url(https://i.pinimg.com/736x/82/7f/78/827f78bb236053e3d69edd356b3bfa0a.jpg);">
+          </div>
+
+          <div class="card-content">
+            <div class="card-topline">
+              <span class="chip">CAREER</span>
+              <span class="chip chip-accent">HIGHLIGHTS</span>
+            </div>
+
+            <h3 class="card-title">مسيرة ميسي</h3>
+            <p class="card-desc">
+              رحلة أسطورية من البدايات إلى القمة: لحظات فارقة، أرقام قياسية، وتأثير لا يتكرر.
+            </p>
+
+            <div class="thumbs" aria-label="Journey thumbnails">
+              <div class="thumb"><img alt="Moment 1" src="https://i.pinimg.com/736x/28/02/c6/2802c6ca1976936f6210626e3b33f3bf.jpg"></div>
+              <div class="thumb"><img alt="Moment 2" src="https://i.pinimg.com/736x/c1/30/35/c13035332a26c3c2f85daa2010a16b8a.jpg"></div>
+              <div class="thumb"><img alt="Moment 3" src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=70"></div>
+              <div class="thumb"><img alt="Moment 4" src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=70"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- بطاقة 3: البطولات -->
+        <article class="card" tabindex="0" aria-label="Titles Card">
+          <div class="card-media" style="background-image:
+            linear-gradient(120deg, rgba(229,9,20,.16), transparent 55%),
+            url('https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1400&q=70');">
+          </div>
+
+          <div class="card-content">
+            <div class="card-topline">
+              <span class="chip">TITLES</span>
+              <span class="chip chip-accent">TROPHIES</span>
+            </div>
+
+            <h3 class="card-title">البطولات</h3>
+            <p class="card-desc">صور وأجواء التتويج في البطولات: لحظات الاحتفال، الكؤوس، والمنصات.</p>
+
+            <div class="thumbs" aria-label="Trophies thumbnails">
+              <div class="thumb"><img alt="Trophy 1" src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=800&q=70"></div>
+              <div class="thumb"><img alt="Trophy 2" src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=800&q=70"></div>
+              <div class="thumb"><img alt="Trophy 3" src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=800&q=70"></div>
+              <div class="thumb"><img alt="Trophy 4" src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=70"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- بطاقة 4: الأفضل في التاريخ (بالإنجليزية) -->
+        <article class="card" tabindex="0" aria-label="GOAT Achievements Card">
+          <div class="card-media" style="background-image:
+            linear-gradient(120deg, rgba(229,9,20,.18), transparent 55%),
+            url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1400&q=70');">
+          </div>
+
+          <div class="card-content" style="direction:ltr; text-align:left;">
+            <div class="card-topline">
+              <span class="chip chip-accent">GOAT</span>
+              <span class="chip">LEGACY</span>
+            </div>
+
+            <h3 class="card-title">THE BEST OF ALL TIME</h3>
+            <p class="card-desc">
+              8× Ballon d’Or • Golden Boots • World Cup • Records & Milestones.
+            </p>
+
+            <div class="thumbs" aria-label="Achievements thumbnails">
+              <div class="thumb"><img alt="Ballon d'Or" src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=800&q=70"></div>
+              <div class="thumb"><img alt="Golden Boot" src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=800&q=70"></div>
+              <div class="thumb"><img alt="World Cup" src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=70"></div>
+              <div class="thumb"><img alt="Trophy lift" src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=70"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ملاحظة: لا يوجد Navbar ولا Footer حسب طلبك -->
+  </main>
+</body>
+</html>
